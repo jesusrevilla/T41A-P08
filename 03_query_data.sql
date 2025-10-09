@@ -1,14 +1,18 @@
+
+SET enable_hashjoin = off;
+
 SELECT
-    name, 
-    orders.id, 
+    name,
+    orders.id,
     order_date
 FROM
     customers
 JOIN
     orders ON customers.id = orders.customer_id;
 
+
 SELECT
-    order_id,
+    order_id, 
     name,
     quantity
 FROM
@@ -33,3 +37,5 @@ GROUP BY
     customers.name 
 ORDER BY
     SUM(price * quantity) DESC;
+
+SET enable_hashjoin = on;
