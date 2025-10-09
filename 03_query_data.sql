@@ -1,3 +1,6 @@
+SET enable_hashjoin = off;
+SET enable_mergejoin = off;
+
 -- Clientes y sus órdenes
 SELECT c.name,o.id
 FROM orders o
@@ -16,3 +19,5 @@ JOIN orders o ON i.order_id = o.id
 JOIN products p ON i.product_id = p.id
 GROUP BY o.id;
 
+SET enable_hashjoin = on;
+SET enable_mergejoin = on;
