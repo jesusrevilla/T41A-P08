@@ -15,12 +15,12 @@ INSERT INTO orders (customer_id, order_date) VALUES
 (1, '2025-10-01'),
 (2, '2025-10-03'),
 (3, '2025-10-05'),
-(4, '2025-10-07');
+(1, '2025-10-07');
 
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
-(1, 1, 2),  -- producto a en orden 1
-(1, 3, 1),  -- producto c en orden 1
-(2, 2, 1),  -- producto b en orden 2
-(3, 4, 4),  -- producto d en orden 3
-(4, 1, 1),  -- producto a en orden 4
-(4, 2, 2);  -- producto b en orden 4
+(1, 1, 2),  
+(1, 3, 1),  -
+(2, 2, 1),  
+(3, 4, 1),  
+(4, 1, 1),  
+(4, 2, 2);
