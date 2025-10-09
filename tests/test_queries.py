@@ -20,7 +20,7 @@ class TestDatabase(unittest.TestCase):
             JOIN orders o ON c.id = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertIn("Hash Join", plan)
 
     def test_order_products_join(self):
         self.cur.execute("""
