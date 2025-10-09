@@ -1,6 +1,6 @@
 --4 registros en customers
 INSERT INTO customers(name, email, city, signup_date) VALUES
-('Angel castillo','angel@email.com','San Luis Potosi',NOW()),
+('Alice','alice@email.com','CDMX',NOW()),
 ('Rafael Saucedo','rafa@email.com','Cerritos',NOW()),
 ('Luis David','luisD@email.com','Wakanda',NOW()),
 ('Emiliano Rosales','emox@email.com','Hollywood',NOW());
