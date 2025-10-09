@@ -1,33 +1,24 @@
+-- Customers (4)
 INSERT INTO customers (name, email, city, signup_date) VALUES
-('Juan Pérez',  'juan.perez@email.com',  'Madrid',    '2023-01-15'),
-('María García','maria.garcia@email.com','Barcelona', '2023-02-20'),
-('Carlos López','carlos.lopez@email.com','Madrid',    '2023-03-10'),
-('Ana Martínez','ana.martinez@email.com','Valencia',  '2023-04-05');
+('Ana Pérez',   'ana@example.com',   'Monterrey',  '2025-01-10'),
+('Luis Gómez',  'luis@example.com',  'Guadalajara','2025-02-05'),
+('María Ruiz',  'maria@example.com', 'CDMX',       '2025-03-12'),
+('Javier Cruz', 'javier@example.com','San Luis',   '2025-04-20');
 
+-- Products (4)
 INSERT INTO products (name, price) VALUES
-('Laptop', 899.99),
-('Mouse', 25.50),
-('Teclado', 75.00),
-('Monitor', 299.99);
+('Teclado',      499.90),
+('Mouse',        299.50),
+('Monitor 24"',  2899.00),
+('Audífonos',    749.00);
 
+-- Orders (4)
+-- Asignadas a distintos clientes y fechas
 INSERT INTO orders (customer_id, order_date) VALUES
-(1, '2023-05-01'),
-(2, '2023-05-02'),
-(3, '2023-05-03'),
-(1, '2023-05-04');
-
-INSERT INTO order_items (order_id, product_id, quantity) VALUES
-(1, 1, 1),
-(1, 2, 2),
-(2, 3, 1),
-(3, 4, 1),
-(4, 2, 1),
-(4, 3, 1);
-
-ANALYZE customers;
-ANALYZE products;
-ANALYZE orders;
-ANALYZE order_items;
+(1, '2025-05-01'),
+(1, '2025-05-15'),
+(2, '2025-06-02'),
+(4, '2025-06-18');
 
 
 (4, 2, 1),  -- Orden 4: 1 Mouse
