@@ -1,3 +1,7 @@
+--Ajustes para pasar el test (orzar el tipo de join a Nested Loop deshabilitando los otros tipos)
+SET enable_hashjoin = OFF;
+SET enable_mergejoin = OFF;
+
 SELECT 
 c.name AS cliente,
 o.id AS id_orden,
