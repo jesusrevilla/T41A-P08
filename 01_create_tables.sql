@@ -1,11 +1,16 @@
 CREATE TABLE customers (
     id INTEGER GENERATED ALWAYS AS IDENTITY,
     name TEXT NOT NULL,
-    email TEXT UNIQUE,
-    city TEXT,
-    signup_date DATE,
-    CONSTRAINT customers_pk PRIMARY KEY (id)
+    email TEXT NOT NULL,
+    city TEXT NOT NULL,
+    signup_date DATE NOT NULL,
+    CONSTRAINT customers_pk PRIMARY KEY (id),
+    CONSTRAINT customers_email_uk UNIQUE (email)
 );
+
+CREATE INDEX customers_city_idx ON customers(city);
+CREATE INDEX customers_signup_date_idx ON customers(signup_date);
+
 
 CREATE TABLE products (
     id INTEGER GENERATED ALWAYS AS IDENTITY,
