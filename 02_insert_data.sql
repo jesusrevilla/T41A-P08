@@ -1,6 +1,6 @@
 -- Insertar 4 registros en customers
 INSERT INTO customers (name, email, city, signup_date) VALUES
-('Juan Pérez', 'juan.perez@email.com', 'Madrid', '2023-01-15'),
+('Alice Pérez', 'alice@example.com', 'Madrid', '2023-01-15'),
 ('Ana López', 'ana.lopez@email.com', 'Barcelona', '2023-02-20'),
 ('Carlos García', 'carlos.garcia@email.com', 'Sevilla', '2023-03-05'),
 ('Laura Martínez', 'laura.martinez@email.com', 'Madrid', '2023-04-10');
