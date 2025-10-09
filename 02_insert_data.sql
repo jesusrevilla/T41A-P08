@@ -27,3 +27,10 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (3, 4, 2),
 (4, 2, 1),
 (4, 3, 1);
+
+-- Datos para probar restricción UNIQUE
+-- Este insert es válido
+INSERT INTO customers (name, email, city, signup_date) VALUES
+('Test', 'duplicate@example.com', 'TestCity', '2025-06-01');
+
+
