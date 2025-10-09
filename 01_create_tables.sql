@@ -1,3 +1,4 @@
+-- Tabla: customers
 CREATE TABLE customers (
     id SERIAL PRIMARY KEY, 
     name VARCHAR(100) NOT NULL, 
@@ -33,8 +34,8 @@ CREATE TABLE order_items (
     order_id INTEGER NOT NULL, 
     product_id INTEGER NOT NULL, 
     quantity INTEGER NOT NULL, 
-    FOREIGN KEY (order_id) REFERENCES orders(order_id), 
-    FOREIGN KEY (product_id) REFERENCES products(product_id)
+    FOREIGN KEY (order_id) REFERENCES orders(id), 
+    FOREIGN KEY (product_id) REFERENCES products(id)
 );
 CREATE INDEX index_orderitems_order ON order_items(order_id); 
-CREATE INDEX index_orderitems_product ON order_items(product_id); 
+CREATE INDEX index_orderitems_product ON order_items(product_id);
