@@ -113,5 +113,5 @@ class TestDatabase(unittest.TestCase):
         self.cur.close()
         self.conn.close()
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     unittest.main()
