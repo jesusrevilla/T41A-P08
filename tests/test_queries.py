@@ -10,10 +10,12 @@ class TestDatabase(unittest.TestCase):
             host="localhost"
         )
         self.cur = self.conn.cursor()
+        
         self.cur.execute("ANALYZE customers;")
         self.cur.execute("ANALYZE products;")
         self.cur.execute("ANALYZE orders;")
         self.cur.execute("ANALYZE order_items;")
+        self.conn.commit()
 
     
     # 🔍 JOIN queries
