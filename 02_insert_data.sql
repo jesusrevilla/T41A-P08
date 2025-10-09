@@ -1,5 +1,3 @@
--- Insertar Customers
-
 INSERT INTO customers (name, email, city, signup_date) VALUES
 ('Sofia Torres', 'sofia.torres@example.com', 'San Luis', '2024-02-20'),
 ('Jose Pineda', 'jose.pineda@example.com', 'CDMX', '2021-12-20'),
@@ -33,5 +31,4 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (2, 3, 2),   
 (3, 4, 1),   
 (4, 2, 2),   
-(4, 3, 1);   
-
+(4, 3, 1);
