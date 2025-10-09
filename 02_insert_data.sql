@@ -1,4 +1,4 @@
--- 3. Insertar datos
+-- 4. Insertar datos de prueba
 INSERT INTO customers (name, email, city, signup_date) VALUES
 ('Juan Pérez', 'juan.perez@email.com', 'Madrid', '2024-01-15'),
 ('María García', 'maria.garcia@email.com', 'Barcelona', '2024-02-20'),
