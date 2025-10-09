@@ -12,7 +12,6 @@ INSERT INTO products (name, price) VALUES
 ('Accessory X', 5.75);
 
 -- ORDERS (4)
--- cada orden referencia a un cliente existente
 INSERT INTO orders (customer_id, order_date) VALUES
 (1, '2023-05-01'),  -- Alice
 (2, '2023-05-03'),  -- Bob
@@ -21,9 +20,9 @@ INSERT INTO orders (customer_id, order_date) VALUES
 
 -- ORDER_ITEMS (6)
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
-(1, 1, 2),  
-(1, 4, 1),  
-(2, 2, 1),  
-(3, 3, 1),  
-(4, 1, 3),  
-(4, 4, 2);  
+(1, 1, 2),  -- Alice: 2 x Widget A
+(1, 4, 1),  -- Alice: 1 x Accessory X
+(2, 2, 1),  -- Bob: 1 x Widget B
+(3, 3, 1),  -- Alice (orden 3): 1 x Gadget Pro
+(4, 1, 3),  -- Carla: 3 x Widget A
+(4, 4, 2);  -- Carla: 2 x Accessory X
