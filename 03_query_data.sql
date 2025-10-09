@@ -1,4 +1,4 @@
--- Forzar uso de Nested Loop para los tests
+-- Forzar uso de Nested Loop
 SET enable_hashjoin = OFF;
 
 -- Clientes y sus órdenes
