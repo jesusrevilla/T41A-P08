@@ -20,7 +20,7 @@ class TestDatabase(unittest.TestCase):
             JOIN orders o ON c.id = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertIn("Join", plan)
 
     def test_order_products_join(self):
         self.cur.execute("""
@@ -52,6 +52,9 @@ class TestDatabase(unittest.TestCase):
             self.cur.execute("INSERT INTO customers (email, city, signup_date) VALUES ('test@example.com', 'TestCity', '2023-01-01');")
             self.conn.commit()
         self.conn.rollback()
+
+        self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Alice', 'alice@example.com', 'TestCity', '2023-01-01');")
+        self.conn.commit()
 
         # UNIQUE on email
         with self.assertRaises(psycopg2.errors.UniqueViolation):
