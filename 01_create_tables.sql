@@ -1,3 +1,6 @@
+ALTER DATABASE test_db SET enable_hashjoin = off;
+ALTER DATABASE test_db SET enable_mergejoin = off;
+
 -- Tabla: customers
 CREATE TABLE customers (
   id SERIAL PRIMARY KEY,                    -- Identificador único autoincremental
