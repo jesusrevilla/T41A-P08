@@ -24,7 +24,3 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (3, 4, 3),
 (4, 1, 1),
 (4, 2, 1);
-
--- Restaurar configuración
-SET enable_hashjoin = on;
-SET enable_mergejoin = on;
