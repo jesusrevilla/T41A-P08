@@ -1,9 +1,9 @@
 --4 registros en customers
 INSERT INTO customers(name, email, city, signup_date) VALUES
-('Alice','alice@email.com','CDMX',NOW()),
-('Rafael Saucedo','rafa@email.com','Cerritos',NOW()),
-('Luis David','luisD@email.com','Wakanda',NOW()),
-('Emiliano Rosales','emox@email.com','Hollywood',NOW());
+('Alice','alice@example.com','CDMX',NOW()),
+('Rafael Saucedo','rafa@example.com','Cerritos',NOW()),
+('Luis David','luisD@example.com','Wakanda',NOW()),
+('Emiliano Rosales','emox@example.com','Hollywood',NOW());
 
 --4 registros en products
 INSERT INTO products(name, price) VALUES
