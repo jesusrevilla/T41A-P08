@@ -1,7 +1,7 @@
 
 INSERT INTO customers (name,email,city,signup_date) values
 ('Bryan Gamez','bryan@gmail.com','SLP','2025-10-08'),
-('Yareth Contreras','yareth@gmail.com','SLP','2025-10-07'),
+('Yareth Contreras','alice@example.com','SLP','2025-10-07'),
 ('Coral Dominguez','coral@gmail.com','SLP','2025-10-06'),
 ('Fernanda Camacho','fernanda@gmail.com','SLP','2025-10-05');
 
