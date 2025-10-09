@@ -8,7 +8,7 @@ CREATE TABLE customers (
 );
 -- Índices para optimizar búsquedas
 CREATE INDEX idx_customers_city ON customer (city)
-CREATE INDEX idx_sutomers_singup_date ON costumers (singup_date)
+CREATE INDEX idx_customers_singup_date ON costumers (singup_date)
 
 -- Tabla: products
 CREATE TABLE products (
