@@ -2,7 +2,7 @@
 CREATE TABLE customers (
   id SERIAL PRIMARY KEY,                    -- Identificador único autoincremental
   name VARCHAR(100) NOT NULL,                  -- Nombre del cliente (obligatorio)
-  email VARCHAR(100) NOT NULL,                 -- Email único y obligatorio
+  email VARCHAR(100) NOT NULL UNIQUE,                 -- Email único y obligatorio
   city VARCHAR(100) NOT NULL,                  -- Ciudad del cliente (obligatorio)
   signup_date TIMESTAMP NOT NULL           -- Fecha de registro (obligatoria)
 );
