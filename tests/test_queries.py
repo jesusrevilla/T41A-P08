@@ -1,5 +1,6 @@
 import unittest
 import psycopg2
+from decimal import Decimal  
 import re
 
 class TestDatabase(unittest.TestCase):
@@ -14,7 +15,7 @@ class TestDatabase(unittest.TestCase):
         self.cur = self.conn.cursor()
 
     def tearDown(self):
-        self.conn.rollback()  # Limpieza por si algo falló
+        self.conn.rollback()  # Limpieza de la transacción después de cada test
         self.cur.close()
         self.conn.close()
 
@@ -28,6 +29,7 @@ class TestDatabase(unittest.TestCase):
             JOIN orders o ON c.id = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
+        # ✅ acepta cualquier tipo de join
         self.assertRegex(plan, r"(Join|Nested Loop|Hash Join|Merge Join)")
 
     def test_order_products_join(self):
@@ -53,9 +55,12 @@ class TestDatabase(unittest.TestCase):
             GROUP BY c.name;
         """)
         results = self.cur.fetchall()
+
+        # Debe haber resultados
         self.assertTrue(len(results) > 0)
-        # Verifica que haya totales numéricos
-        self.assertTrue(all(isinstance(r[1], (float, int, type(None))) for r in results))
+
+        # ✅ Verifica que el total sea numérico (Decimal, float, int o None)
+        self.assertTrue(all(isinstance(r[1], (Decimal, float, int, type(None))) for r in results))
 
     # ✅ Constraints en tabla customers
     def test_customers_constraints(self):
