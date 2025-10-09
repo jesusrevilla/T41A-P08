@@ -7,32 +7,32 @@ CREATE TABLE customers (
     signup_date TIMESTAMP NOT NULL
 );
 -- Índices para optimizar búsquedas
-CREATE INDEX idx_
-CREATE INDEX              -- Índice para rangos de fechas
+CREATE INDEX idx_customers_city ON customer (city)
+CREATE INDEX idx_sutomers_singup_date ON costumers (singup_date)
 
 -- Tabla: products
 CREATE TABLE products (
-    id                    -- Identificador único autoincremental
-    name                  -- Nombre del producto (obligatorio)
-    price                 -- Precio del producto (obligatorio, admite decimales)
+    id SERIAL PRIMARY KEY,                  
+    name VARCHAR(50) NOT NULL,                 
+    price NUMERIC(8,2) NOT NULL
 );
-CREATE INDEX              -- Índice para búsquedas por nombre
+CREATE INDEX idx_products_name ON products(name);
 
 -- Tabla: orders
 CREATE TABLE orders (
-    id                    -- Identificador único autoincremental
-    customer_id           -- Relación con cliente (clave foránea)
-    order_date            -- Fecha de la orden (obligatoria)
+    id SERIAL PRIMARY KEY,                 
+    customer_id INTEGER NOT NULL REFERENCES,
+    order_date TIMESTAMP NOT NULL
 );
-CREATE INDEX              -- Índice para rangos de fechas
-CREATE INDEX              -- Índice para búsquedas por cliente
+CREATE INDEX idx_orders_order_date ON orders (order_date);
+CREATE INDEX idx_orders_customer_id ON orders (customer_id);
 
 -- Tabla: order_items
 CREATE TABLE order_items (
-    id SERIAL             -- Identificador único autoincremental
-    order_id              -- Relación con orden (clave foránea)
-    product_id            -- Relación con producto (clave foránea)
-    quantity              -- Cantidad del producto (obligatoria)
+    id SERIAL PRIMARY KEY 
+    order_id INTEGER NOT NULL REFERENCES orders(id),
+    product_id INTEGER NOT NULL REFERENCES products(id),
+    quantity INTEGER NOT NULL CHECK (quantity>0)
 );
-CREATE INDEX              -- Índice para búsquedas por orden
-CREATE INDEX              -- Índice para búsquedas por producto
+CREATE INDEX idx_order_items_order_id ON order_items (order_id);
+CREATE INDEX idx_order_items_product_id ON order_items (product_id);             -- Índice para búsquedas por producto
