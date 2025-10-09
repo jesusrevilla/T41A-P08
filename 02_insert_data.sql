@@ -1,15 +1,16 @@
 -- Insertar 4 registros en customers
 INSERT INTO customers (name, email, city, signup_date) VALUES
-('Pablo Moeno', 'ppmoeno@outlook.com', 'San Luis Potosi', '2025-02-16'),
-('Sofia Lopez', 'soflpz@outlook.com', 'CDMX', '2025-08-01'),
-('Marcia Alvaez ', 'mace@outlook.com', 'San Luis Potosi', '2024-10-30'),
-('Luis Gracia', 'luisgar@outlook.com', 'MTY', '2024-11-08');
+('Ana Pérez', 'anap@example.com', 'Mexico', '2023-01-15'),
+('Sof López', 'sof.lopez@email.com', 'Barcelona', '2023-02-20'),
+('Carlos García', 'carlos.garcia@email.com', 'Colombia', '2023-03-05'),
+('Laura Martínez', 'laura.martinez@email.com', 'Mexico', '2023-04-10');
+
 -- Insertar 4 registros en products
 INSERT INTO products (name, price) VALUES
-('producto a', 525.50),
-('producto b', 980.00),
-('producto c', 200.50),
-('producto d', 124.00);
+('Laptop', 1200.50),
+('Mouse', 25.00),
+('Teclado', 75.75),
+('Monitor', 300.00);
 
 -- Insertar 4 registros en orders
 INSERT INTO orders (customer_id, order_date) VALUES
