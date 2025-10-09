@@ -55,5 +55,5 @@ jobs:
         PGPASSWORD=postgres psql -h localhost -U postgres -d test_db -f 03_query_data.sql 
         
     - name: Run tests
-      run: |
-        pytest
+      run: |
+        python tests/test_queries.py
