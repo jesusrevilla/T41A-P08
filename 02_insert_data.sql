@@ -13,28 +13,21 @@ INSERT INTO products (name, price) VALUES
 ('Monitor', 299.99);
 
 -- Insertar 4 órdenes
-('Alice', 'alice@example.com', 'New York', '2023-01-01'),
-('Bob', 'bob@example.com', 'Los Angeles', '2023-02-15');
-
 INSERT INTO orders (customer_id, order_date) VALUES
-(1, '2023-05-01'),
-(2, '2023-05-02'),
-(3, '2023-05-03'),
-(1, '2023-05-04');
+(1, '2023-05-01'),  -- Juan
+(2, '2023-05-02'),  -- María
+(3, '2023-05-03'),  -- Carlos
+(1, '2023-05-04');  -- Juan otra vez
 
 -- Insertar 6 items de órdenes
-(1, '2023-03-01'),
-(2, '2023-03-05');
-
-INSERT INTO products (name, price) VALUES
-('Product A', 10.00),
-('Product B', 20.00);
-
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (1, 1, 1),  -- Orden 1: 1 Laptop
-(1, 2, 2),  -- Orden 1: 2 Mouses
+(1, 2, 2),  -- Orden 1: 2 Mouse
 (2, 3, 1),  -- Orden 2: 1 Teclado
 (3, 4, 1),  -- Orden 3: 1 Monitor
+(4, 2, 1),  -- Orden 4: 1 Mouse
+(4, 3, 1);  -- Orden 4: 1 Teclado
+
 (4, 2, 1),  -- Orden 4: 1 Mouse
 (4, 3, 1);  -- Orden 4: 1 Teclado
 (1, 1, 2),  -- Alice bought 2 of Product A
