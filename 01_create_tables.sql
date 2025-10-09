@@ -1,3 +1,6 @@
+
+DROP TABLE IF EXISTS order_items, orders, customers, products CASCADE;
+
 -- Tabla: customers
 CREATE TABLE customers (
     id SERIAL PRIMARY KEY,
@@ -21,7 +24,7 @@ CREATE INDEX idx_products_name ON products(name); -- Índice para búsquedas por
 -- Tabla: orders
 CREATE TABLE orders (
     id SERIAL PRIMARY KEY,
-    customer_id INTEGER REFERENCES customers(id), -- Relación con cliente (clave foránea)
+    customer_id INTEGER NOT NULL REFERENCES customers(id), -- Relación con cliente (clave foránea)
     order_date DATE NOT NULL -- Fecha de la orden (obligatoria)
 );
 CREATE INDEX idx_orders_order_date ON orders(order_date); -- Índice para rangos de fechas
@@ -30,8 +33,8 @@ CREATE INDEX idx_orders_customer_id ON orders(customer_id); -- Índice para bús
 -- Tabla: order_items
 CREATE TABLE order_items (
     id SERIAL PRIMARY KEY,
-    order_id INTEGER REFERENCES orders(id), -- Relación con orden (clave foránea)
-    product_id INTEGER REFERENCES products(id), -- Relación con producto (clave foránea)
+    order_id INTEGER NOT NULL REFERENCES orders(id), -- Relación con orden (clave foránea)
+    product_id INTEGER NOT NULL REFERENCES products(id), -- Relación con producto (clave foránea)
     quantity INTEGER NOT NULL -- Cantidad del producto (obligatoria)
 );
 CREATE INDEX idx_order_items_order_id ON order_items(order_id); -- Índice para búsquedas por orden
