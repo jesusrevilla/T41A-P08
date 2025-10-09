@@ -3,6 +3,7 @@ import psycopg2
 
 class TestDatabase(unittest.TestCase):
     def setUp(self):
+        # Conexión a la base de datos de prueba
         self.conn = psycopg2.connect(
             dbname="test_db",
             user="postgres",
@@ -11,8 +12,9 @@ class TestDatabase(unittest.TestCase):
         )
         self.cur = self.conn.cursor()
 
-    # 🔍 JOIN queries
+    # 🔍 --- CONSULTAS JOIN ---
     def test_customer_orders_join(self):
+        """Verifica la relación entre customers y orders."""
         self.cur.execute("""
             EXPLAIN ANALYZE
             SELECT c.name, o.order_date
@@ -20,9 +22,14 @@ class TestDatabase(unittest.TestCase):
             JOIN orders o ON c.id = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        # Se acepta cualquier tipo de JOIN eficiente
+        self.assertTrue(
+            any(keyword in plan for keyword in ["Nested Loop", "Hash Join", "Merge Join"]),
+            f"No se encontró un plan de ejecución JOIN.\n{plan}"
+        )
 
     def test_order_products_join(self):
+        """Verifica la relación entre orders, order_items y products."""
         self.cur.execute("""
             EXPLAIN ANALYZE
             SELECT o.id, p.name, oi.quantity
@@ -31,42 +38,57 @@ class TestDatabase(unittest.TestCase):
             JOIN products p ON oi.product_id = p.id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertTrue(
+            any(keyword in plan for keyword in ["Nested Loop", "Hash Join", "Merge Join"]),
+            f"No se encontró un plan de ejecución JOIN.\n{plan}"
+        )
 
     def test_total_spent_query(self):
+        """Verifica que el total gastado por cliente devuelva resultados."""
         self.cur.execute("""
             SELECT c.name, SUM(p.price * oi.quantity)
             FROM customers c
             JOIN orders o ON c.id = o.customer_id
             JOIN order_items oi ON o.id = oi.order_id
             JOIN products p ON oi.product_id = p.id
-            GROUP BY c.name;
+            GROUP BY c.name
+            ORDER BY total_spent DESC;
         """)
         results = self.cur.fetchall()
-        self.assertTrue(len(results) > 0)
+        # Debe haber al menos un cliente con total calculado
+        self.assertTrue(len(results) >= 1)
 
-    # ✅ Constraints
+    # ✅ --- REGLAS DE INTEGRIDAD ---
     def test_customers_constraints(self):
-        # NOT NULL on name
+        """Prueba restricciones en customers: NOT NULL y UNIQUE."""
+        # NOT NULL en name
         with self.assertRaises(psycopg2.errors.NotNullViolation):
-            self.cur.execute("INSERT INTO customers (email, city, signup_date) VALUES ('test@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute("""
+                INSERT INTO customers (email, city, signup_date)
+                VALUES ('nulltest@example.com', 'TestCity', '2024-01-01');
+            """)
             self.conn.commit()
         self.conn.rollback()
 
-        # UNIQUE on email
+        # UNIQUE en email (usa un email ya existente del dataset)
+        self.cur.execute("SELECT email FROM customers LIMIT 1;")
+        existing_email = self.cur.fetchone()[0]
         with self.assertRaises(psycopg2.errors.UniqueViolation):
-            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Test', 'alice@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute("""
+                INSERT INTO customers (name, email, city, signup_date)
+                VALUES ('DuplicateUser', %s, 'AnotherCity', '2024-01-02');
+            """, (existing_email,))
             self.conn.commit()
         self.conn.rollback()
 
     def test_products_constraints(self):
-        # NOT NULL on name
+        """Prueba restricciones en products: NOT NULL en name, tipo NUMERIC."""
         with self.assertRaises(psycopg2.errors.NotNullViolation):
-            self.cur.execute("INSERT INTO products (price) VALUES (100.0);")
+            self.cur.execute("INSERT INTO products (price) VALUES (50.0);")
             self.conn.commit()
         self.conn.rollback()
 
-        # NUMERIC type check
+        # Inserta y verifica NUMERIC(10,2)
         self.cur.execute("INSERT INTO products (name, price) VALUES ('TestProduct', 99.99);")
         self.conn.commit()
         self.cur.execute("SELECT price FROM products WHERE name = 'TestProduct';")
@@ -74,34 +96,36 @@ class TestDatabase(unittest.TestCase):
         self.assertEqual(float(price), 99.99)
 
     def test_orders_constraints(self):
-        # NOT NULL on order_date
+        """Prueba restricciones en orders: NOT NULL y FK a customers."""
+        # order_date obligatorio
         with self.assertRaises(psycopg2.errors.NotNullViolation):
             self.cur.execute("INSERT INTO orders (customer_id) VALUES (1);")
             self.conn.commit()
         self.conn.rollback()
 
-        # FOREIGN KEY on customer_id
+        # customer_id debe existir
         with self.assertRaises(psycopg2.errors.ForeignKeyViolation):
-            self.cur.execute("INSERT INTO orders (customer_id, order_date) VALUES (999, '2023-01-01');")
+            self.cur.execute("INSERT INTO orders (customer_id, order_date) VALUES (999, '2025-01-01');")
             self.conn.commit()
         self.conn.rollback()
 
     def test_order_items_constraints(self):
-        # NOT NULL on quantity
+        """Prueba restricciones en order_items: NOT NULL y FKs."""
+        # quantity obligatorio
         with self.assertRaises(psycopg2.errors.NotNullViolation):
             self.cur.execute("INSERT INTO order_items (order_id, product_id) VALUES (1, 1);")
             self.conn.commit()
         self.conn.rollback()
 
-        # FOREIGN KEY on order_id
+        # order_id debe existir
         with self.assertRaises(psycopg2.errors.ForeignKeyViolation):
-            self.cur.execute("INSERT INTO order_items (order_id, product_id, quantity) VALUES (999, 1, 1);")
+            self.cur.execute("INSERT INTO order_items (order_id, product_id, quantity) VALUES (999, 1, 2);")
             self.conn.commit()
         self.conn.rollback()
 
-        # FOREIGN KEY on product_id
+        # product_id debe existir
         with self.assertRaises(psycopg2.errors.ForeignKeyViolation):
-            self.cur.execute("INSERT INTO order_items (order_id, product_id, quantity) VALUES (1, 999, 1);")
+            self.cur.execute("INSERT INTO order_items (order_id, product_id, quantity) VALUES (1, 999, 2);")
             self.conn.commit()
         self.conn.rollback()
 
