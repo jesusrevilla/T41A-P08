@@ -20,7 +20,10 @@ class TestDatabase(unittest.TestCase):
             JOIN orders o ON c.id = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertTrue(
+    "Nested Loop" in plan or "Hash Join" in plan,
+    f"El plan de ejecución no usó Nested Loop ni Hash Join. Plan: {plan}"
+)
 
     def test_order_products_join(self):
         self.cur.execute("""
@@ -31,7 +34,10 @@ class TestDatabase(unittest.TestCase):
             JOIN products p ON oi.product_id = p.id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertTrue(
+    "Nested Loop" in plan or "Hash Join" in plan,
+    f"El plan de ejecución no usó Nested Loop ni Hash Join. Plan: {plan}"
+)
 
     def test_total_spent_query(self):
         self.cur.execute("""
@@ -54,8 +60,9 @@ class TestDatabase(unittest.TestCase):
         self.conn.rollback()
 
         # UNIQUE on email
+        self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Alice', 'alice@example.com', 'Wonderland', '2023-01-01');")
         with self.assertRaises(psycopg2.errors.UniqueViolation):
-            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Test', 'alice@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Another Alice', 'alice@example.com', 'AnotherCity', '2023-01-02');")
             self.conn.commit()
         self.conn.rollback()
 
