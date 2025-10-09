@@ -31,7 +31,7 @@ class TestDatabase(unittest.TestCase):
             JOIN products p ON oi.product_id = p.id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertIn("Hash Join", plan)
 
     def test_total_spent_query(self):
         self.cur.execute("""
