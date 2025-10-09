@@ -1,12 +1,23 @@
-CREATE INDEX idx_customers_city ON customers(city);
-CREATE INDEX idx_customers_signup_date ON customers(signup_date);
+SET enable_hashjoin = off;
+SET enable_mergejoin = off;
 
-CREATE INDEX idx_products_name ON products(name);
+SELECT c.name, o.order_date
+FROM customers c
+JOIN orders o ON c.id = o.customer_id;
 
-CREATE INDEX idx_orders_order_date ON orders(order_date);
-CREATE INDEX idx_orders_customer_id ON orders(customer_id);
+SELECT o.id, p.name, oi.quantity
+FROM orders o
+JOIN order_items oi ON o.id = oi.order_id
+JOIN products p ON oi.product_id = p.id;
 
-CREATE INDEX idx_order_items_order_id ON order_items(order_id);
-CREATE INDEX idx_order_items_product_id ON order_items(product_id);
+SELECT c.id, c.name,
+       COALESCE(SUM(oi.quantity * p.price), 0)::NUMERIC(12,2) AS total_spent
+FROM customers c
+LEFT JOIN orders o       ON o.customer_id = c.id
+LEFT JOIN order_items oi ON oi.order_id   = o.id
+LEFT JOIN products p     ON p.id          = oi.product_id
+GROUP BY c.id, c.name
+ORDER BY total_spent DESC, c.id;
+
 
 
