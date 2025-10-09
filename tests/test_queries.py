@@ -17,7 +17,7 @@ class TestDatabase(unittest.TestCase):
             EXPLAIN ANALYZE
             SELECT c.name, o.order_date
             FROM customers c
-            JOIN orders o ON c.id_costumers = o.customer_id;
+            JOIN orders o ON c.id_customers = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
         self.assertIn("Nested Loop", plan)
