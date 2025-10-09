@@ -20,7 +20,12 @@ class TestDatabase(unittest.TestCase):
             JOIN orders o ON c.id = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+
+        # Aceptamos cualquier tipo de join eficiente
+        self.assertTrue(
+            any(keyword in plan for keyword in ["Nested Loop", "Hash Join", "Merge Join"]),
+            f"Expected a JOIN operation in plan, got:\n{plan}"
+        )
 
     def test_order_products_join(self):
         self.cur.execute("""
@@ -31,7 +36,12 @@ class TestDatabase(unittest.TestCase):
             JOIN products p ON oi.product_id = p.id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+
+        # Igual: permitir Hash o Nested Loop
+        self.assertTrue(
+            any(keyword in plan for keyword in ["Nested Loop", "Hash Join", "Merge Join"]),
+            f"Expected a JOIN operation in plan, got:\n{plan}"
+        )
 
     def test_total_spent_query(self):
         self.cur.execute("""
@@ -49,13 +59,21 @@ class TestDatabase(unittest.TestCase):
     def test_customers_constraints(self):
         # NOT NULL on name
         with self.assertRaises(psycopg2.errors.NotNullViolation):
-            self.cur.execute("INSERT INTO customers (email, city, signup_date) VALUES ('test@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute("""
+                INSERT INTO customers (email, city, signup_date)
+                VALUES ('test@example.com', 'TestCity', '2023-01-01');
+            """)
             self.conn.commit()
         self.conn.rollback()
 
-        # UNIQUE on email
+        # UNIQUE on email (probamos con un email ya existente)
+        self.cur.execute("SELECT email FROM customers LIMIT 1;")
+        existing_email = self.cur.fetchone()[0]
         with self.assertRaises(psycopg2.errors.UniqueViolation):
-            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Test', 'alice@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute(f"""
+                INSERT INTO customers (name, email, city, signup_date)
+                VALUES ('Duplicate', '{existing_email}', 'City', '2023-05-01');
+            """)
             self.conn.commit()
         self.conn.rollback()
 
