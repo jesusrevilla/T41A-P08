@@ -1,47 +1,12 @@
--- 1. Clientes y sus órdenes
-SELECT 
-    c.id AS cliente_id,
-    c.name AS nombre_cliente,
-    c.email,
-    o.id AS orden_id,
-    o.order_date AS fecha_orden
--- Desactivar hashjoin y mergejoin para forzar nested loops
-SET enable_hashjoin = OFF;
-SET enable_mergejoin = OFF;
+CREATE INDEX idx_customers_city ON customers(city);
+CREATE INDEX idx_customers_signup_date ON customers(signup_date);
 
-EXPLAIN ANALYZE
-SELECT c.name, o.order_date, p.name AS product_name, oi.quantity
-FROM customers c
-LEFT JOIN orders o ON c.id = o.customer_id
-ORDER BY c.id, o.order_date;
+CREATE INDEX idx_products_name ON products(name);
 
--- 2. Órdenes y sus productos
-SELECT 
-    o.id AS orden_id,
-    o.order_date AS fecha_orden,
-    c.name AS cliente,
-    p.name AS producto,
-    oi.quantity AS cantidad,
-    p.price AS precio_unitario,
-    (oi.quantity * p.price) AS subtotal
-FROM orders o
-JOIN customers c ON o.customer_id = c.id
-JOIN orders o ON c.id = o.customer_id
-JOIN order_items oi ON o.id = oi.order_id
-JOIN products p ON oi.product_id = p.id
-ORDER BY o.id;
+CREATE INDEX idx_orders_order_date ON orders(order_date);
+CREATE INDEX idx_orders_customer_id ON orders(customer_id);
 
--- 3. Total gastado por cliente
-SELECT 
-    c.id AS cliente_id,
-    c.name AS nombre_cliente,
-    c.email,
-    SUM(oi.quantity * p.price) AS total_gastado
-FROM customers c
-LEFT JOIN orders o ON c.id = o.customer_id
-LEFT JOIN order_items oi ON o.id = oi.order_id
-LEFT JOIN products p ON oi.product_id = p.id
-GROUP BY c.id, c.name, c.email
-ORDER BY total_gastado DESC;
-JOIN products p ON oi.product_id = p.id;
+CREATE INDEX idx_order_items_order_id ON order_items(order_id);
+CREATE INDEX idx_order_items_product_id ON order_items(product_id);
+
 
