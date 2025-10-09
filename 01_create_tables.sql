@@ -19,7 +19,7 @@ CREATE INDEX idx_products_name ON products(name);
 
 CREATE TABLE orders (
     id SERIAL PRIMARY KEY,
-    customer_id INT REFERENCES customers(id),
+    customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
     order_date DATE NOT NULL
 );
 
@@ -28,9 +28,9 @@ CREATE INDEX idx_orders_customer_id ON orders(customer_id);
 
 CREATE TABLE order_items (
     id SERIAL PRIMARY KEY,
-    order_id INT REFERENCES orders(id),
-    product_id INT REFERENCES products(id),
-    quantity INT NOT NULL
+    order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    quantity INTEGER NOT NULL
 );
 
 CREATE INDEX idx_order_items_order_id ON order_items(order_id);
