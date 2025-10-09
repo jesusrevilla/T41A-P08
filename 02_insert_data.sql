@@ -1,7 +1,7 @@
 INSERT INTO customers (name, email, city, signup_date) VALUES
 ('Ángel Castillo', 'angel.castillo@upslp.edu.mx', 'SLP', '2024-05-10'),
 ('Yazmín Guerrero', 'yazmin.guerrero@upslp.edu.mx', 'SLP', '2024-05-12'),
-('Rafael Sánchez', 'yazmin.guerrero@upslp.edu.mx', 'SLP', '2024-05-15'),
+('Rafael Sánchez', 'rafa.samhcez@upslp.edu.mx', 'SLP', '2024-05-15'),
 ('Cruz Ángel', 'cruz.angel@upslp.edu.mx', 'Tokio', '2024-05-18');
 
 INSERT INTO products (name, price) VALUES
