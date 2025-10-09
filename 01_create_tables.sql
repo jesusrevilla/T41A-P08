@@ -21,7 +21,7 @@ CREATE INDEX idx_nombre_products ON products(name);              -- Índice para
 -- Tabla: orders
 CREATE TABLE orders (
   id SERIAL PRIMARY KEY,                    -- Identificador único autoincremental
-  customer_id INT,           -- Relación con cliente (clave foránea)
+  customer_id INT NOT NULL,           -- Relación con cliente (clave foránea)
   FOREIGN KEY(customer_id) REFERENCES customers(id),
   order_date TIMESTAMP NOT NULL            -- Fecha de la orden (obligatoria)
 );
@@ -31,9 +31,9 @@ CREATE INDEX idx_cliente_orders ON orders(customer_id);              -- Índice 
 -- Tabla: order_items
 CREATE TABLE order_items (
   id SERIAL PRIMARY KEY,             -- Identificador único autoincremental
-  order_id INT,              -- Relación con orden (clave foránea)
+  order_id INT NOT NULL,              -- Relación con orden (clave foránea)
   FOREIGN KEY(order_id) REFERENCES orders(id),
-  product_id INT,            -- Relación con producto (clave foránea)
+  product_id INT NOT NULL,            -- Relación con producto (clave foránea)
   FOREIGN KEY(product_id) REFERENCES products(id),
   quantity INT NOT NULL              -- Cantidad del producto (obligatoria)
 );
