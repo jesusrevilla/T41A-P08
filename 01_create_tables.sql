@@ -38,3 +38,8 @@ CREATE TABLE order_items (
 
 CREATE INDEX idx_order_items_order_id ON order_items(order_id);
 CREATE INDEX idx_order_items_product_id ON order_items(product_id);
+
+CREATE INDEX idx_customers_id_name ON customers(id, name);
+CREATE INDEX idx_orders_customer_id_date ON orders(customer_id, order_date);
+CREATE INDEX idx_order_items_composite ON order_items(order_id, product_id);
+CREATE INDEX idx_products_id_name ON products(id, name);
