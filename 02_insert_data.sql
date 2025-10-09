@@ -2,7 +2,7 @@ INSERT INTO customers(name,email,city,signup_date) VALUES
 ('Nadia','nadia@gmail.com','San Luis Potosi','2025-10-08'),
 ('Armida','armida@gmail.com','San Martin','2025-10-03'),
 ('Ulises','ulises@gmail.com','Toluca','2025-07-08'),
-('Vicente','vicente@gmail.com','Ciudad de Mexico','2025-03-12');
+('Vicente','alice@example.com','Ciudad de Mexico','2025-03-12');
 
 INSERT INTO products(name,price) VALUES 
 ('Celular',12300.5),
