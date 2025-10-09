@@ -1,4 +1,7 @@
 -- Tabla customers
+SET enable_hashjoin = OFF;
+SET enable_mergejoin = OFF;
+
 
 CREATE TABLE customers (
     id SERIAL PRIMARY KEY,            -- Identificador único autoincremental
