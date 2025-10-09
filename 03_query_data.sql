@@ -1,14 +1,15 @@
--- Clientes y sus órdenes
+-- 1. Clientes y sus órdenes
 SELECT 
-    c.name AS cliente,
+    c.id AS cliente_id,
+    c.name AS nombre_cliente,
     c.email,
     o.id AS orden_id,
     o.order_date AS fecha_orden
 FROM customers c
 LEFT JOIN orders o ON c.id = o.customer_id
-ORDER BY c.name, o.order_date;
+ORDER BY c.id, o.order_date;
 
--- Órdenes y sus productos
+-- 2. Órdenes y sus productos
 SELECT 
     o.id AS orden_id,
     o.order_date AS fecha_orden,
@@ -21,14 +22,14 @@ FROM orders o
 JOIN customers c ON o.customer_id = c.id
 JOIN order_items oi ON o.id = oi.order_id
 JOIN products p ON oi.product_id = p.id
-ORDER BY o.order_date, o.id;
+ORDER BY o.id;
 
--- Total gastado por cliente
+-- 3. Total gastado por cliente
 SELECT 
-    c.name AS cliente,
+    c.id AS cliente_id,
+    c.name AS nombre_cliente,
     c.email,
-    SUM(oi.quantity * p.price) AS total_gastado,
-    COUNT(DISTINCT o.id) AS total_ordenes
+    SUM(oi.quantity * p.price) AS total_gastado
 FROM customers c
 LEFT JOIN orders o ON c.id = o.customer_id
 LEFT JOIN order_items oi ON o.id = oi.order_id
