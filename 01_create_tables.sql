@@ -29,10 +29,10 @@ CREATE INDEX idx_orders_customer_id ON orders (customer_id);
 
 -- Tabla: order_items
 CREATE TABLE order_items (
-    id SERIAL PRIMARY KEY 
+    id SERIAL PRIMARY KEY,
     order_id INTEGER NOT NULL REFERENCES orders(id),
     product_id INTEGER NOT NULL REFERENCES products(id),
-    quantity INTEGER NOT NULL CHECK (quantity>0)
+    quantity INTEGER NOT NULL CHECK (quantity > 0)
 );
 CREATE INDEX idx_order_items_order_id ON order_items (order_id);
 CREATE INDEX idx_order_items_product_id ON order_items (product_id);             -- Índice para búsquedas por producto
