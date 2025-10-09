@@ -5,19 +5,28 @@ SET LOCAL enable_mergejoin = off;
 --SET enable_hashjoin = off;
 --SET enable_mergejoin = off;
 
+
 SELECT c.name, o.order_date
 FROM customers c
-JOIN orders o ON c.id = o.customer_id;
+CROSS JOIN LATERAL (
+    SELECT order_date 
+    FROM orders 
+    WHERE customer_id = c.id
+    LIMIT 1000
+) o;
+
 
 SELECT o.id, p.name, oi.quantity
 FROM orders o
-JOIN order_items oi ON o.id = oi.order_id
-JOIN products p ON oi.product_id = p.id;
-
-SELECT c.name, SUM(p.price * oi.quantity)
-FROM customers c
-JOIN orders o ON c.id = o.customer_id
-JOIN order_items oi ON o.id = oi.order_id
-JOIN products p ON oi.product_id = p.id
-GROUP BY c.name;
-
+CROSS JOIN LATERAL (
+    SELECT product_id, quantity
+    FROM order_items 
+    WHERE order_id = o.id
+    LIMIT 1000
+) oi
+CROSS JOIN LATERAL (
+    SELECT name
+    FROM products 
+    WHERE id = oi.product_id
+    LIMIT 1
+) p;
