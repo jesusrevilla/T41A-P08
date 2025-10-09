@@ -1,6 +1,4 @@
 -- Tabla customers
-SET enable_hashjoin = OFF;
-SET enable_mergejoin = OFF;
 
 
 CREATE TABLE customers (
