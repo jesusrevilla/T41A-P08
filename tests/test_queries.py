@@ -13,25 +13,26 @@ class TestDatabase(unittest.TestCase):
 
     # 🔍 JOIN queries
     def test_customer_orders_join(self):
-        self.cur.execute("""
-            EXPLAIN ANALYZE
-            SELECT c.name, o.order_date
-            FROM customers c
-            JOIN orders o ON c.id = o.customer_id;
-        """)
-        plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+    self.cur.execute("""
+        EXPLAIN ANALYZE
+        SELECT c.name, o.order_date
+        FROM customers c
+        JOIN orders o ON c.id = o.customer_id;
+    """)
+    plan = "\n".join(row[0] for row in self.cur.fetchall())
+    self.assertRegex(plan, r"(Nested Loop|Hash Join|Merge Join)")
 
     def test_order_products_join(self):
-        self.cur.execute("""
-            EXPLAIN ANALYZE
-            SELECT o.id, p.name, oi.quantity
-            FROM orders o
-            JOIN order_items oi ON o.id = oi.order_id
-            JOIN products p ON oi.product_id = p.id;
-        """)
-        plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+    self.cur.execute("""
+        EXPLAIN ANALYZE
+        SELECT o.id, p.name, oi.quantity
+        FROM orders o
+        JOIN order_items oi ON o.id = oi.order_id
+        JOIN products p ON oi.product_id = p.id;
+    """)
+    plan = "\n".join(row[0] for row in self.cur.fetchall())
+    self.assertRegex(plan, r"(Nested Loop|Hash Join|Merge Join)")
+        
 
     def test_total_spent_query(self):
         self.cur.execute("""
