@@ -1,3 +1,11 @@
+ALTER DATABASE test_db SET enable_hashjoin = off;
+ALTER DATABASE test_db SET enable_mergejoin = off;
+
+
+ALTER ROLE postgres SET enable_hashjoin = off;
+ALTER ROLE postgres SET enable_mergejoin = off;
+
+-- Reinicio seguro (evita error si ya existen)
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS products;
@@ -12,7 +20,7 @@ CREATE TABLE customers (
     signup_date DATE NOT NULL
 );
 
--- búsquedas por ciudad
+-- Índice para búsquedas por ciudad
 CREATE INDEX idx_customers_city ON customers(city);
 
 -- Índice para rangos de fechas (signup_date)
@@ -25,7 +33,7 @@ CREATE TABLE products (
     price NUMERIC(12,2) NOT NULL
 );
 
--- búsquedas por nombre
+-- Índice para búsquedas por nombre
 CREATE INDEX idx_products_name ON products(name);
 
 -- Tabla: orders
@@ -49,6 +57,6 @@ CREATE TABLE order_items (
     quantity   INTEGER NOT NULL CHECK (quantity > 0)
 );
 
--- Índices para búsquedas
+-- Índices para búsquedas por orden y por producto
 CREATE INDEX idx_order_items_order ON order_items(order_id);
 CREATE INDEX idx_order_items_product ON order_items(product_id);
