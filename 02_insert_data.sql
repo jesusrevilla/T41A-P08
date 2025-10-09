@@ -27,3 +27,8 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (3, 3, 1),
 (3, 2, 1),
 (4, 1, 1);
+
+ANALYZE customers;
+ANALYZE products;
+ANALYZE orders;
+ANALYZE order_items;
