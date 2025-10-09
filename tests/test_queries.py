@@ -14,6 +14,8 @@ class TestDatabase(unittest.TestCase):
     # 🔍 JOIN queries
     def test_customer_orders_join(self):
         self.cur.execute("""
+        SET enable_hashjoin = off;
+        SET enable_mergejoin = off;
             EXPLAIN ANALYZE
             SELECT c.name, o.order_date
             FROM customers c
@@ -24,6 +26,8 @@ class TestDatabase(unittest.TestCase):
 
     def test_order_products_join(self):
         self.cur.execute("""
+        SET enable_hashjoin = off;
+        SET enable_mergejoin = off;
             EXPLAIN ANALYZE
             SELECT o.id, p.name, oi.quantity
             FROM orders o
