@@ -17,7 +17,7 @@ class TestDatabase(unittest.TestCase):
             EXPLAIN ANALYZE
             SELECT c.name, o.order_date
             FROM customers c
-            JOIN orders o ON c.id = o.customer_id;
+            JOIN orders o ON c.id_costumers = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
         self.assertIn("Nested Loop", plan)
@@ -25,10 +25,10 @@ class TestDatabase(unittest.TestCase):
     def test_order_products_join(self):
         self.cur.execute("""
             EXPLAIN ANALYZE
-            SELECT o.id, p.name, oi.quantity
+            SELECT o.id_orders, p.name, oi.quantity
             FROM orders o
-            JOIN order_items oi ON o.id = oi.order_id
-            JOIN products p ON oi.product_id = p.id;
+            JOIN order_items oi ON o.id_orders = oi.order_id
+            JOIN products p ON oi.product_id = p.id_products;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
         self.assertIn("Nested Loop", plan)
@@ -37,9 +37,9 @@ class TestDatabase(unittest.TestCase):
         self.cur.execute("""
             SELECT c.name, SUM(p.price * oi.quantity)
             FROM customers c
-            JOIN orders o ON c.id = o.customer_id
-            JOIN order_items oi ON o.id = oi.order_id
-            JOIN products p ON oi.product_id = p.id
+            JOIN orders o ON c.id_customers = o.customer_id
+            JOIN order_items oi ON o.id_orders = oi.order_id
+            JOIN products p ON oi.product_id = p.id_products
             GROUP BY c.name;
         """)
         results = self.cur.fetchall()
