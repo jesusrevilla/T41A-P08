@@ -1,4 +1,5 @@
 INSERT INTO customers (name, email, city, signup_date) VALUES
+('Cliente0', 'alice@example.com', 'Ciudad1', '2023-01-10'),
 ('Cliente1', 'cliente1@ejemplo.com', 'Ciudad1', '2025-01-10'),
 ('Cliente2', 'cliente2@ejemplo.com', 'Ciudad2', '2024-02-15'),
 ('Cliente3', 'cliente3@ejemplo.com', 'Ciudad3', '2023-03-20'),
