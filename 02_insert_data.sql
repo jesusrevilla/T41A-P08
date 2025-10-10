@@ -24,4 +24,5 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (4, 1, 1), 
 (4, 2, 2);
 
-SET enable_seqscan = off;
+ANALYZE;
+ALTER DATABASE test_db SET random_page_cost = 1.1;
