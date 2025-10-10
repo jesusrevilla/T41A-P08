@@ -16,7 +16,7 @@ INSERT INTO products (name, price) VALUES
 ('Disco Duro Externo 1TB', 68.99);
 
 -- 4 registros en orders
--- Nota: Usamos IDs de cliente del 1 al 4, asumiendo que SERIAL comienza en 1.
+-- Nota: Asumiendo que los IDs son autoincrementales y comienzan en 1
 INSERT INTO orders (customer_id, order_date) VALUES
 (1, '2024-04-05'),  -- Orden 1 (Andrea)
 (1, '2024-04-12'),  -- Orden 2 (Andrea)
@@ -24,11 +24,11 @@ INSERT INTO orders (customer_id, order_date) VALUES
 (4, '2024-05-18');  -- Orden 4 (Daniel)
 
 -- 6 registros en order_items
--- Nota: Usamos IDs de orden del 1 al 4.
+-- Orden ID: 1, 2, 3, 4 / Producto ID: 1 a 4
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
-(1, 1, 1), -- Andrea: 1 Televisor
-(1, 3, 2), -- Andrea: 2 Webcam HD
-(2, 4, 1), -- Andrea: 1 Disco Duro
-(3, 2, 2), -- Benito: 2 Silla Gamer
-(4, 1, 1), -- Daniel: 1 Televisor
-(4, 3, 1); -- Daniel: 1 Webcam HD
+(1, 1, 1),  -- Andrea: 1 Televisor
+(1, 4, 2),  -- Andrea: 2 Discos Duros
+(2, 2, 1),  -- Andrea: 1 Silla Gamer
+(3, 3, 3),  -- Benito: 3 Webcams
+(4, 1, 1),  -- Daniel: 1 Televisor
+(4, 2, 1);  -- Daniel: 1 Silla Gamer
