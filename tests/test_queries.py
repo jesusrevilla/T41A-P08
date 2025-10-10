@@ -11,7 +11,7 @@ class TestDatabase(unittest.TestCase):
         )
         self.cur = self.conn.cursor()
 
-    # 🔍 JOIN queries
+    # JOIN queries
     def test_customer_orders_join(self):
         self.cur.execute("""
             EXPLAIN ANALYZE
@@ -20,7 +20,7 @@ class TestDatabase(unittest.TestCase):
             JOIN orders o ON c.id = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertIn("Join", plan)  # Puede ser Hash Join, Nested Loop, etc.
 
     def test_order_products_join(self):
         self.cur.execute("""
@@ -31,7 +31,7 @@ class TestDatabase(unittest.TestCase):
             JOIN products p ON oi.product_id = p.id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertIn("Join", plan)
 
     def test_total_spent_query(self):
         self.cur.execute("""
@@ -45,7 +45,7 @@ class TestDatabase(unittest.TestCase):
         results = self.cur.fetchall()
         self.assertTrue(len(results) > 0)
 
-    # ✅ Constraints
+    # Constraints
     def test_customers_constraints(self):
         # NOT NULL on name
         with self.assertRaises(psycopg2.errors.NotNullViolation):
@@ -55,7 +55,7 @@ class TestDatabase(unittest.TestCase):
 
         # UNIQUE on email
         with self.assertRaises(psycopg2.errors.UniqueViolation):
-            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Test', 'alice@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Duplicate', 'andrea.soto@mail.com', 'TestCity', '2023-01-01');")
             self.conn.commit()
         self.conn.rollback()
 
@@ -111,3 +111,4 @@ class TestDatabase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
