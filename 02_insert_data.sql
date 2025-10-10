@@ -4,13 +4,11 @@ INSERT INTO customers (name, email, city, signup_date) VALUES
 ('Luis Martínez', 'correo3@gmail.com', 'Monterrey', '2023-03-10'),
 ('Sofía Fernandez', 'alice@example.com', 'Puebla', '2023-04-05');
 
-
 INSERT INTO products (name, price) VALUES
 ('Laptop', 25000.50),
 ('Mouse', 750.00),
 ('Teclado', 1800.75),
 ('Monitor', 8500.00);
-
 
 INSERT INTO orders (customer_id, order_date) VALUES
 (1, '2024-05-10'),
@@ -18,13 +16,12 @@ INSERT INTO orders (customer_id, order_date) VALUES
 (1, '2024-06-15'),
 (3, '2024-06-20');
 
-
-
-
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (1, 1, 1), 
 (1, 2, 1), 
 (2, 4, 2), 
 (3, 3, 1),
 (4, 1, 1), 
-(4, 2, 2); 
+(4, 2, 2);
+
+SET enable_seqscan = off;
