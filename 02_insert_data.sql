@@ -2,7 +2,7 @@ INSERT INTO customers (name, email, city, signup_date) VALUES
 ('Juan Pérez', 'correo1@gmail.com', 'Ciudad de México', '2023-01-15'),
 ('Ana García', 'correo2@gmail.com', 'Guadalajara', '2023-02-20'),
 ('Luis Martínez', 'correo3@gmail.com', 'Monterrey', '2023-03-10'),
-('Sofía Fernandez', 'correo4@gmail.com', 'Puebla', '2023-04-05');
+('Sofía Fernandez', 'alice@example.com', 'Puebla', '2023-04-05');
 
 
 INSERT INTO products (name, price) VALUES
