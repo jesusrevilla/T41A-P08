@@ -1,41 +1,38 @@
-
-SET enable_hashjoin = off;
-
 SELECT
-    name,
-    orders.id,
-    order_date
+    c.name AS customer_name,
+    o.id AS order_id,
+    o.order_date
 FROM
-    customers
+    customers c
 JOIN
-    orders ON customers.id = orders.customer_id;
+    orders o ON c.id = o.customer_id;
+
 
 
 SELECT
-    order_id, 
-    name,
-    quantity
+    o.id AS order_id,
+    p.name AS product_name,
+    oi.quantity
 FROM
-    order_items
+    orders o
 JOIN
-    products ON order_items.product_id = products.id
-ORDER BY
-    order_id;
+    order_items oi ON o.id = oi.order_id
+JOIN
+    products p ON oi.product_id = p.id;
+
 
 SELECT
-    customers.name, 
-    SUM(price * quantity) 
+    c.name AS customer_name,
+    SUM(p.price * oi.quantity) AS total_spent
 FROM
-    customers
+    customers c
 JOIN
-    orders ON customers.id = orders.customer_id
+    orders o ON c.id = o.customer_id
 JOIN
-    order_items ON orders.id = order_items.order_id
+    order_items oi ON o.id = oi.order_id
 JOIN
-    products ON order_items.product_id = products.id
+    products p ON oi.product_id = p.id
 GROUP BY
-    customers.name 
+    c.name
 ORDER BY
-    SUM(price * quantity) DESC;
-
-SET enable_hashjoin = on;
+    total_spent DESC;
