@@ -26,3 +26,4 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 
 ANALYZE;
 ALTER DATABASE test_db SET random_page_cost = 1.1;
+ALTER DATABASE test_db SET seq_page_cost = 100;
