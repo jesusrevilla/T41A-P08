@@ -5,7 +5,8 @@
 SELECT
     c.name AS "Nombre del Cliente",
     o.id AS "ID de Orden",
-    o.order_date AS "Fecha de la Orden"
+    o.order_date AS "Fecha de la Orden",
+    c.city AS "Ciudad"
 FROM
     customers c
 JOIN
@@ -20,7 +21,8 @@ SELECT
     o.id AS "ID de Orden",
     o.order_date AS "Fecha de la Orden",
     p.name AS "Nombre del Producto",
-    oi.quantity AS "Cantidad"
+    oi.quantity AS "Cantidad Comprada",
+    p.price AS "Precio Unitario"
 FROM
     orders o
 JOIN
@@ -35,7 +37,7 @@ ORDER BY
 -- Total gastado por cliente
 SELECT
     c.name AS "Nombre del Cliente",
-    SUM(oi.quantity * p.price) AS "Total Gastado" -- Cantidad * Precio
+    SUM(p.price * oi.quantity) AS "Total Gastado" -- (Precio * Cantidad) para cada ítem, luego SUMA
 FROM
     customers c
 JOIN
@@ -45,7 +47,7 @@ JOIN
 JOIN
     products p ON oi.product_id = p.id
 GROUP BY
-    c.name
+    c.name -- Agrupa los resultados por cliente
 ORDER BY
     "Total Gastado" DESC;
 
