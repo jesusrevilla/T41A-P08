@@ -20,10 +20,19 @@ CREATE INDEX idx_name ON products(name);
 
 CREATE TABLE orders (
   id Serial NOT NULL UNIQUE,
-  customer_id INTEGER NOT NULL,
-  order_date TIMESTAMP NOT NULL,
-  FOREIGN KEY (id) REFERENCEs customers(id)
+  customer_id INTEGER NOT NULL REFERENCES customers(id), -- Relación con cliente (clave foránea)
+  order_date TIMESTAMP NOT NULL
 );
 
 CREATE INDEX idx_date_range ON orders (order_date);
-CREATE INDEX idx_client_search ON orders (customer_id)
+CREATE INDEX idx_client_search ON orders (customer_id);
+
+CREATE TABLE order_items (
+  id SERIAL NOT NULL UNIQUE, 
+  order_id INTEGER NOT NULL REFERENCES orders(id), 
+  product_id INTEGER NOT NULL REFERENCES products(id),
+  quantity INTEGER NOT NULL 
+);
+
+CREATE INDEX idx_order on order_items (order_id);
+CREATE INDEX idx_product on order_items (product_id);
