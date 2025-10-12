@@ -1,38 +1,37 @@
 CREATE TABLE customers (
-  id Serial PRIMARY KEY ,
-  name VARCHAR(50) NOT NULL,
-  email TEXT UNIQUE NOT NULL ,
-  city VARCHAR(50) NOT NULL,
-  signup_date DATE NOT NULL,
-  PRIMARY KEY (id)
+    id SERIAL PRIMARY KEY,                       -- Identificador único autoincremental
+    name VARCHAR(60) NOT NULL,                  -- Nombre del cliente (obligatorio)
+    email VARCHAR(60) UNIQUE NOT NULL,          -- Email único y obligatorio
+    city VARCHAR(60) NOT NULL,                  -- Ciudad del cliente (obligatorio)
+    signup_date DATE NOT NULL                    -- Fecha de registro (obligatoria)
 );
+-- Índices para optimizar búsquedas
+CREATE INDEX idx_customers_city ON customers(city);           -- Índice para búsquedas por ciudad
+CREATE INDEX idx_customers_signup_date ON customers(signup_date); -- Índice para rangos de fechas
 
-CREATE INDEX idx_city ON customers(city);
-CREATE INDEX idx_dates ON customers(signup_date);
-
+-- Tabla: products
 CREATE TABLE products (
-  id Serial PRIMARY KEY,
-  name VARCHAR(50) NOT NULL,
-  price NUMERIC(19, 2) NOT NULL
+    id SERIAL PRIMARY KEY,                       -- Identificador único autoincremental
+    name VARCHAR(60) NOT NULL,                  -- Nombre del producto (obligatorio)
+    price NUMERIC(10,2) NOT NULL                 -- Precio del producto (obligatorio, admite decimales)
 );
+CREATE INDEX idx_products_name ON products(name);             -- Índice para búsquedas por nombre
 
-CREATE INDEX idx_name ON products(name);
-
+-- Tabla: orders
 CREATE TABLE orders (
-  id Serial PRIMARY KEY,
-  customer_id INTEGER NOT NULL REFERENCES customers(id), -- Relación con cliente (clave foránea)
-  order_date DATE NOT NULL
+    id SERIAL PRIMARY KEY,                       -- Identificador único autoincremental
+    customer_id INT REFERENCES customers(id),     -- Relación con cliente (clave foránea)
+    order_date DATE NOT NULL                      -- Fecha de la orden (obligatoria)
 );
+CREATE INDEX idx_orders_date ON orders(order_date);           -- Índice para rangos de fechas
+CREATE INDEX idx_orders_customer ON orders(customer_id);      -- Índice para búsquedas por cliente
 
-CREATE INDEX idx_date_range ON orders (order_date);
-CREATE INDEX idx_client_search ON orders (customer_id);
-
+-- Tabla: order_items
 CREATE TABLE order_items (
-  id SERIAL PRIMARY KEY, 
-  order_id INTEGER NOT NULL REFERENCES orders(id), 
-  product_id INTEGER NOT NULL REFERENCES products(id),
-  quantity INTEGER NOT NULL 
+    id SERIAL PRIMARY KEY,                        -- Identificador único autoincremental
+    order_id INT REFERENCES orders(id),            -- Relación con orden (clave foránea)
+    product_id INT REFERENCES products(id),        -- Relación con producto (clave foránea)
+    quantity INT NOT NULL                          -- Cantidad del producto (obligatoria)
 );
-
-CREATE INDEX idx_order on order_items (order_id);
-CREATE INDEX idx_product on order_items (product_id);
+CREATE INDEX idx_order_items_order ON order_items(order_id);   -- Índice para búsquedas por orden
+CREATE INDEX idx_order_items_product ON order_items(product_id); -- Índice para búsquedas por producto
