@@ -21,7 +21,7 @@ CREATE INDEX idx_name ON products(name);
 CREATE TABLE orders (
   id Serial NOT NULL UNIQUE,
   customer_id INTEGER NOT NULL REFERENCES customers(id), -- Relación con cliente (clave foránea)
-  order_date TIMESTAMP NOT NULL
+  order_date DATE NOT NULL
 );
 
 CREATE INDEX idx_date_range ON orders (order_date);
