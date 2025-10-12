@@ -5,10 +5,10 @@ INSERT INTO customers (name, email, city, signup_date) VALUES
 ('DDD', 'correo24@gmail.com', 'San Luis Potosí', '2024-03-17');
 
 INSERT INTO products (name, price) VALUES
-('Monitor', 2699.00),
-('PC', 14699.00),
-('Teclado', 1249.35),
-('Mouse', 699.00);
+('Laptop', 15999.99),
+('Mouse', 499.50),
+('Teclado', 899.00),
+('Audífonos', 1299.99);
 
 INSERT INTO orders (customer_id, order_date) VALUES
 (1, '2024-05-11'),
@@ -17,9 +17,9 @@ INSERT INTO orders (customer_id, order_date) VALUES
 (4, '2024-05-20');
 
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
-(1, 1, 1), 
-(1, 2, 1), 
-(2, 4, 2), 
-(3, 3, 1),
-(4, 1, 1), 
-(4, 2, 2);
+(1, 1, 1),
+(1, 2, 2),
+(2, 3, 1),
+(2, 4, 2),
+(3, 2, 3),
+(4, 1, 1);
