@@ -1,4 +1,4 @@
--- Customers (4)
+-- Customers (4).
 INSERT INTO customers (name, email, city, signup_date) VALUES
 ('Alice Johnson',  'alice@example.com',  'Monterrey',  '2023-01-10'),
 ('Bob Martínez',   'bob@example.com',    'Guadalajara','2023-02-15'),
