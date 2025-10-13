@@ -1,4 +1,4 @@
--- Re-ejecutable sin fallar si ya existen
+-- Re-ejecutable sin fallar si ya existen.
 DROP TABLE IF EXISTS order_items CASCADE;
 DROP TABLE IF EXISTS orders CASCADE;
 DROP TABLE IF EXISTS products CASCADE;
