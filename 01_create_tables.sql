@@ -26,7 +26,7 @@ CREATE TABLE orders (
     id_orders SERIAL UNIQUE PRIMARY KEY,
     customer_id INTEGER NOT NULL,
     order_date DATE NOT NULL,
-    FOREIGN KEY (customer_id) REFERENCES customers(id_costumers)
+    FOREIGN KEY (customer_id) REFERENCES customers(id_custumers)
 );
 
 -- Índices para optimizar búsquedas
