@@ -24,3 +24,8 @@ VALUES
 (1, 1, 1), 
 (2, 2, 2), 
 (3, 3, 3); 
+
+ANALYZE;
+ALTER DATABASE test_db SET random_page_cost = 1.1;
+ALTER DATABASE test_db SET seq_page_cost = 100;
+ALTER DATABASE test_db SET enable_mergejoin = off;
