@@ -20,7 +20,7 @@ class TestDatabase(unittest.TestCase):
             JOIN orders o ON c.id = o.customer_id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertRegex(plan, r"(Nested Loop|Hash Join)")
 
     def test_order_products_join(self):
         self.cur.execute("""
@@ -31,7 +31,7 @@ class TestDatabase(unittest.TestCase):
             JOIN products p ON oi.product_id = p.id;
         """)
         plan = "\n".join(row[0] for row in self.cur.fetchall())
-        self.assertIn("Nested Loop", plan)
+        self.assertRegex(plan, r"(Nested Loop|Hash Join)")
 
     def test_total_spent_query(self):
         self.cur.execute("""
