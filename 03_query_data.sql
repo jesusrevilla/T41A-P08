@@ -1,5 +1,5 @@
 -- Clientes y sus órdenes
--- (El test hace su propio EXPLAIN ANALYZE, aquí dejamos la consulta limpia)
+-- (El test hace su propio EXPLAIN ANALYZE, aquí dejamos la consulta limpia).
 SELECT
   c.name,
   o.order_date
