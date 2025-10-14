@@ -1,8 +1,8 @@
 INSERT INTO customers (name, email, city, signup_date) VALUES
-('Ana Gómez', 'ana.gomez@mail.com', 'Madrid', '19-08-2025'),
-('Luis Pérez', 'luis.perez@mail.com', 'Barcelona', '12-04-2025'),
-('Marta Ruiz', 'marta.ruiz@mail.com', 'Valencia', '02-10-2025'),
-('Javier Soto', 'javier.soto@mail.com', 'Sevilla', '04-12-2025');
+('Ana Gómez', 'ana.gomez@mail.com', 'Madrid', '2025-08-19'),
+('Luis Pérez', 'luis.perez@mail.com', 'Barcelona', '2025-04-12'),
+('Marta Ruiz', 'marta.ruiz@mail.com', 'Valencia', '2025-10-02'),
+('Javier Soto', 'javier.soto@mail.com', 'Sevilla', '2025-12-04');
 
 INSERT INTO products (name, price) VALUES
 ('Laptop', 1200.00),
@@ -11,10 +11,10 @@ INSERT INTO products (name, price) VALUES
 ('Auriculares', 150.00);
 
 INSERT INTO orders (customer_id, order_date) VALUES
-(1, '08-01-2025'),
-(2, '04-03-2025'),
-(3, '20-05-2025'),
-(4, '30-07-2025');
+(1, '2025-01-08'),
+(2, '2025-03-04'),
+(3, '2025-05-20'),
+(4, '2025-07-30');
 
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (1, 1, 1), 
