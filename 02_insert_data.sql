@@ -4,7 +4,9 @@ INSERT INTO customers (name, email, city, signup_date) VALUES
 ('nombreUno', 'uno@gmail.com', 'San Luis Potosí', '2023-01-15'),
 ('nombreDos', 'dos@gmail.com', 'Ciudad de México', '2023-02-20'),
 ('nombreTres', 'tres@gmail.com', 'Guadalajara', '2023-03-05'),
-('nombreCuatro', 'cuatro@gmail.com', 'Monterrey', '2023-04-10');
+('nombreCuatro', 'cuatro@gmail.com', 'Monterrey', '2023-04-10'),
+('Alice', 'alice@example.com', 'TestCity', '2023-01-01');
+
 
 INSERT INTO products (name, price) VALUES
 ('Laptop', 1200.00),
