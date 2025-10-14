@@ -25,6 +25,7 @@ class TestDatabase(unittest.TestCase):
 
     def test_order_products_join(self):
         self.cur.execute("""
+         SET enable_hashjoin=off; 
             EXPLAIN ANALYZE
             SELECT o.id, p.name, oi.quantity
             FROM orders o
