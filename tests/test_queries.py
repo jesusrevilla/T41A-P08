@@ -25,7 +25,8 @@ class TestDatabase(unittest.TestCase):
 
     def test_order_products_join(self):
         self.cur.execute("""
-         SET enable_hashjoin=off; 
+        SET enable_hashjoin=off;
+        SET enable_mergejoin=off;
             EXPLAIN ANALYZE
             SELECT o.id, p.name, oi.quantity
             FROM orders o
@@ -37,6 +38,8 @@ class TestDatabase(unittest.TestCase):
 
     def test_total_spent_query(self):
         self.cur.execute("""
+        SET enable_hashjoin=off;
+        SET enable_mergejoin=off;
             SELECT c.name, SUM(p.price * oi.quantity)
             FROM customers c
             JOIN orders o ON c.id = o.customer_id
