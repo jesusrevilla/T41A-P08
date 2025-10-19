@@ -1,4 +1,3 @@
--- 4 registros 
 INSERT INTO customers (name, email, city, signup_date) VALUES
 ('Alicia Perez', 'alicia.perez@ejemplo.com', 'Madrid', '2023-01-15'),
 ('Benito Lopez', 'benito.lopez@ejemplo.com', 'Barcelona', '2023-02-20'),
@@ -12,21 +11,15 @@ INSERT INTO products (name, price) VALUES
 ('Teclado Mecánico', 80.00);
 
 INSERT INTO orders (customer_id, order_date) VALUES
-(1, '2023-05-01'), -- Orden de Alicia
-(2, '2023-05-05'), -- Orden de Benito
-(1, '2023-05-10'), -- Segunda orden de Alicia
-(3, '2023-05-15'); -- Orden de Carla
+(1, '2023-05-01'),
+(2, '2023-05-05'),
+(1, '2023-05-10'),
+(3, '2023-05-15');
 
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (1, 1, 1),
-(1, 2, 1);
-
-INSERT INTO order_items (order_id, product_id, quantity) VALUES
+(1, 2, 1),
 (2, 3, 1),
-(2, 4, 2);
-
-INSERT INTO order_items (order_id, product_id, quantity) VALUES
-(3, 2, 3);
-
-INSERT INTO order_items (order_id, product_id, quantity) VALUES
+(2, 4, 2),
+(3, 2, 3),
 (4, 1, 1);
