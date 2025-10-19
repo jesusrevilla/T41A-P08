@@ -28,6 +28,5 @@ INSERT INTO order_items (order_id, product_id, quantity) VALUES
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (3, 2, 3);
 
--- Orden 4 (Carla): Portátil
 INSERT INTO order_items (order_id, product_id, quantity) VALUES
 (4, 1, 1);
