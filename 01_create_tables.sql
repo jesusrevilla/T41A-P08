@@ -23,8 +23,8 @@ CREATE TABLE orders (
     order_date    DATE NOT NULL
 );
 
-CREATE INDEX idx_orders_order_date ON orders (order_date);
 CREATE INDEX idx_orders_customer_id ON orders (customer_id);
+CREATE INDEX idx_orders_order_date ON orders (order_date);
 
 CREATE TABLE order_items (
     id            SERIAL PRIMARY KEY,
