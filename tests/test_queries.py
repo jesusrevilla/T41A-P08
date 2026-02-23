@@ -14,6 +14,7 @@ class TestDatabase(unittest.TestCase):
     # 🔍 JOIN queries
     def test_customer_orders_join(self):
         self.cur.execute("""
+        SET enable_hashjoin=off; 
             EXPLAIN ANALYZE
             SELECT c.name, o.order_date
             FROM customers c
@@ -24,6 +25,8 @@ class TestDatabase(unittest.TestCase):
 
     def test_order_products_join(self):
         self.cur.execute("""
+        SET enable_hashjoin=off;
+        SET enable_mergejoin=off;
             EXPLAIN ANALYZE
             SELECT o.id, p.name, oi.quantity
             FROM orders o
@@ -35,6 +38,8 @@ class TestDatabase(unittest.TestCase):
 
     def test_total_spent_query(self):
         self.cur.execute("""
+        SET enable_hashjoin=off;
+        SET enable_mergejoin=off;
             SELECT c.name, SUM(p.price * oi.quantity)
             FROM customers c
             JOIN orders o ON c.id = o.customer_id
@@ -56,6 +61,8 @@ class TestDatabase(unittest.TestCase):
         # UNIQUE on email
         with self.assertRaises(psycopg2.errors.UniqueViolation):
             self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Test', 'alice@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Test', 'alice@example.com', 'TestCity', '2023-01-01');")
+
             self.conn.commit()
         self.conn.rollback()
 
