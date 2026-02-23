@@ -49,13 +49,13 @@ class TestDatabase(unittest.TestCase):
     def test_customers_constraints(self):
         # NOT NULL on name
         with self.assertRaises(psycopg2.errors.NotNullViolation):
-            self.cur.execute("INSERT INTO customers (email, city, signup_date) VALUES ('test@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute("INSERT INTO customers (email, city, signup_date) VALUES ('correo1@gmail.com', 'TestCity', '2023-01-01');")
             self.conn.commit()
         self.conn.rollback()
 
         # UNIQUE on email
         with self.assertRaises(psycopg2.errors.UniqueViolation):
-            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Test', 'alice@example.com', 'TestCity', '2023-01-01');")
+            self.cur.execute("INSERT INTO customers (name, email, city, signup_date) VALUES ('Test', 'correo1@gmail.com', 'TestCity', '2023-01-01');")
             self.conn.commit()
         self.conn.rollback()
 
