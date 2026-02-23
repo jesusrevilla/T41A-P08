@@ -1,1 +1,45 @@
+-- Tabla: customers
+CREATE TABLE customers (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    city TEXT NOT NULL,
+    signup_date DATE NOT NULL
+);
+
+-- Índices para optimizar búsquedas
+CREATE INDEX idx_customers_city ON customers(city);
+CREATE INDEX idx_customers_signup_date ON customers(signup_date);
+
+-- Tabla: products
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    price NUMERIC(10,2) NOT NULL
+);
+
+-- Índice para búsquedas por nombre
+CREATE INDEX idx_products_name ON products(name);
+
+-- Tabla: orders
+CREATE TABLE orders (
+    id SERIAL PRIMARY KEY,
+    customer_id INTEGER NOT NULL REFERENCES customers(id),
+    order_date DATE NOT NULL
+);
+
+CREATE INDEX idx_orders_order_date ON orders(order_date); -- Índice para rangos de fechas
+CREATE INDEX idx_orders_customer_id ON orders(customer_id); -- Índice para búsquedas por cliente
+
+-- Tabla: order_items
+CREATE TABLE order_items (
+    id SERIAL PRIMARY KEY,
+    order_id INTEGER NOT NULL REFERENCES orders(id),
+    product_id INTEGER NOT NULL REFERENCES products(id),
+    quantity INTEGER NOT NULL
+);
+
+CREATE INDEX idx_order_items_order_id ON order_items(order_id); -- Índice para búsquedas por orden
+CREATE INDEX idx_order_items_product_id ON order_items(product_id); -- Índice para búsquedas por producto
+
 
